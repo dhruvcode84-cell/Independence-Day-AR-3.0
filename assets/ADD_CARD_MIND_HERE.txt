@@ -1,0 +1,3 @@
+Compile card.png using the MindAR Image Target Compiler.
+Rename the downloaded target file to card.mind and place it in this folder.
+Required final path: assets/card.mind

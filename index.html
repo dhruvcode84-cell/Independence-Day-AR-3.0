@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#061420" />
+  <meta name="description" content="UPICON Independence Day WebAR experience" />
+  <title>UPICON Independence Day WebAR</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main id="app-shell">
+    <header class="topbar">
+      <img src="./assets/upicon-logo.png" class="brand-logo" alt="UPICON logo" />
+      <div class="top-actions">
+        <span class="secure-pill">● Secure WebAR</span>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <section id="landing" class="hero">
+      <div class="hero-copy">
+        <p class="kicker">SCAN • CELEBRATE • EXPERIENCE</p>
+        <h1>Experience <span>Independence Day</span> in WebAR</h1>
+        <p class="lead">Scan the greeting card to unlock a cinematic 3D celebration, a leadership message and interactive patriotic visuals—directly in your browser.</p>
+
+        <div class="feature-grid">
+          <article><strong>Immersive 3D</strong><span>Flag, India Gate and Chakra</span></article>
+          <article><strong>Leadership Message</strong><span>Video inside the AR scene</span></article>
+          <article><strong>No App Required</strong><span>Works through a secure browser</span></article>
+        </div>
+
+        <div class="cta-row">
+          <button id="launch-btn" class="primary-btn" type="button"><span>▣</span> Launch AR Experience</button>
+          <button id="demo-btn" class="secondary-btn" type="button"><span>▶</span> Preview Demo</button>
+        </div>
+
+        <div class="trust-row"><span>✓ Mobile friendly</span><span>✓ Fast and lightweight</span><span>✓ Privacy first</span></div>
+      </div>
+
+      <div class="device-stage cinematic-stage" aria-label="Approved UPICON AR experience preview">
+        <div class="stage-label"><span>AR EXPERIENCE PREVIEW</span><b>● AR READY</b></div>
+        <div class="approved-preview">
+          <img src="./assets/design-preview.png" alt="Approved UPICON Independence Day WebAR design showing a realistic phone-based AR experience" />
+          <div class="preview-glass-badge"><span class="live-dot"></span> Enterprise WebAR Preview</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" aria-label="How it works">
+      <div><b>1</b><span>Scan QR</span><small>Open instantly</small></div>
+      <i>→</i><div><b>2</b><span>Allow Camera</span><small>One-time consent</small></div>
+      <i>→</i><div><b>3</b><span>Point at Card</span><small>Recognise artwork</small></div>
+      <i>→</i><div><b>4</b><span>Experience AR</span><small>Watch and celebrate</small></div>
+    </section>
+
+    <section id="permission-panel" class="modal hidden" aria-modal="true" role="dialog">
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <div class="scan-orbit"><span>▣</span></div>
+        <p class="kicker">CAMERA ACCESS</p>
+        <h2>Ready to unlock the experience?</h2>
+        <p>Allow camera access, then point your phone at the front of the UPICON Independence Day card.</p>
+        <button id="start-camera-btn" class="primary-btn" type="button">Continue to Camera</button>
+        <button id="open-card-btn" class="text-btn" type="button">Open target card on another screen</button>
+      </div>
+    </section>
+
+    <section id="ar-view" class="ar-view hidden">
+      <div id="ar-container"></div>
+      <div class="ar-topbar">
+        <img src="./assets/upicon-logo.png" alt="UPICON" />
+        <span id="tracking-status">Starting AR…</span>
+        <button id="close-ar-btn" class="round-btn" type="button">×</button>
+      </div>
+      <div class="ar-bottom">
+        <button id="play-video-btn" class="ar-action hidden" type="button">▶ Play leadership message</button>
+        <button id="replay-btn" class="round-btn hidden" type="button">↻</button>
+      </div>
+    </section>
+
+    <section id="demo-modal" class="modal hidden" aria-modal="true" role="dialog">
+      <div class="demo-card">
+        <button class="modal-close demo-close" type="button">×</button>
+        <video src="./assets/md-demo.mp4" controls autoplay playsinline></video>
+        <h2>UPICON Leadership Greeting</h2>
+        <p>This demo video is included for testing. Replace <code>assets/md-demo.mp4</code> with the final MD recording.</p>
+      </div>
+    </section>
+  </main>
+
+  <video id="md-video" src="./assets/md-demo.mp4" playsinline crossorigin="anonymous" preload="metadata"></video>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
